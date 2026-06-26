@@ -1,0 +1,7 @@
+:host{
+    height: 100vh;
+    display: block;
+    background-color: #7f61f5;
+    border: 1px solid hwb(47 35% 7%);
+}
+

@@ -1,0 +1,26 @@
+<div class="container p-3">
+<div class="alert alert-danger" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<div class="alert alert-success" *ngIf="infoMessage">
+  {{ infoMessage }}
+</div>
+
+<div class="d-flex flex-wrap">
+<div *ngFor="let item of bookList;index as i"
+class="card m-3" style="width:300px; background-color: lightgray;">
+
+<fa-icon [icon]="faBook" class="ms-auto me-auto book-icon"></fa-icon>
+
+<div class="card-body">
+  <h5 class="card-title">{{ item.title }}</h5>
+  <p class="card-text">Author: {{ item.author }}</p>
+  <h6 class="card-subtitle mb-2 text-muted">Price: {{ item.price | currency :'INR'}}</h6>
+  <p class="card-text">Description: {{ item.description }}</p>
+  
+  <button class="btn btn-primary" (click)="purchase(item)">Buy</button>
+
+</div>
+</div>
+</div>

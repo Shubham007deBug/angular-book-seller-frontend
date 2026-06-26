@@ -1,0 +1,53 @@
+<div class="container">
+    <div class="pt-5">
+
+    <div class="alert alert-danger mt-2" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6">
+                        <h3>All Books</h3>
+                    </div>
+
+                    <div class="col-6 d-flex justify-content-end">
+                        <button class="btn btn-primary" (click)="createBookRequest()">Create Book</button>
+                </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let book of bookList; let i = index">
+                            <th scope="row">{{i + 1}}</th>
+                            <td>{{book.title}}</td>
+                            <td>{{book.price | currency:'INR'}}</td>
+                            <td>{{book.author}}</td>
+                            <td>{{book.createTime| date: 'medium'}}</td>
+                            <td>
+                                <button class="btn btn-primary me-1" (click)="editBookRequest(book)">Edit</button>
+                                <button class="btn btn-danger " (click)="deleteBookRequest(book)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+                </div>
+                </div>
+                </div>
+
+                <app-book [book]="selectedBook" (bookSaved)="saveBookWatcher($event)"></app-book>
+
+                   

@@ -1,0 +1,70 @@
+<div class="container mt-5">
+<div class="card mx-auto p-3 shadow-lg custom-card">
+<div class="text-center">
+  <fa-icon [icon]="faUser" class="user-icon"></fa-icon>
+
+  <form #f="ngForm" (ngSubmit)="f.form.valid && register()" > 
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+     <div class="form-group d-flex align-items-center gap-3">
+    
+    <label for="name" class="mb-0" style="min-width: 120px;">
+      Full Name
+    </label>
+
+    <div class="flex-grow-1">
+      <input type="text" id="name" name="name" [(ngModel)]="user.name" #name="ngModel" 
+      class="form-control" required />
+      <div class="alert-danger" *ngIf="!name.valid && f.submitted">
+        Full Name is required.
+      </div>
+    </div>
+
+  </div>
+
+
+<div class="form-group d-flex align-items-center gap-3">
+    
+    <label for="username" class="mb-0" style="min-width: 120px;">
+      Username
+    </label>
+
+    <div class="flex-grow-1">
+      <input type="text" id="username" name="username" [(ngModel)]="user.username" 
+      #username="ngModel" 
+      class="form-control" required />
+      <div class="alert-danger" *ngIf="!username.valid && f.submitted">
+        Username is required.
+      </div>
+    </div>
+
+  </div>
+
+ <div class="form-group d-flex align-items-center gap-3">
+    
+    <label for="password" class="mb-0" style="min-width: 120px;">
+      Password
+    </label>
+
+    <div class="flex-grow-1">
+      <input type="password" id="password" name="password" [(ngModel)]="user.password" #password="ngModel"
+      class="form-control" required />
+      <div class="alert-danger" *ngIf="!password.valid && f.submitted">
+        Password is required.
+      </div>
+    </div>
+
+  </div>
+
+<button type="submit" class="btn btn-success w-100 mt-3" style="background-color: #50A057;">
+  Sign Up</button>
+</form>
+
+<a class="btn btn-link mt-3" href="/login" style="color: #f38e00;">
+  Already have an account? Log in
+</a>
+
+</div>
+</div> 
+</div>
